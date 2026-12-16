@@ -16,6 +16,8 @@ class Container extends Model
     /** @use HasFactory<ContainerFactory> */
     use HasFactory;
 
+    protected $attributes = ['status' => 'disponivel'];
+
     protected $fillable = [
         'client_id', 'warehouse_id', 'code', 'type', 'status', 'gross_weight_kg',
     ];

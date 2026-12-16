@@ -15,6 +15,8 @@ class Movement extends Model
     /** @use HasFactory<MovementFactory> */
     use HasFactory;
 
+    protected $attributes = ['status' => 'aberta'];
+
     protected $fillable = [
         'container_id', 'warehouse_id', 'origin_warehouse_id',
         'type', 'status', 'started_at', 'finished_at', 'notes',

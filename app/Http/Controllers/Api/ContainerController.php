@@ -10,6 +10,7 @@ use App\Models\Container;
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\AnonymousResourceCollection;
 use Illuminate\Http\Response;
+use Illuminate\Validation\ValidationException;
 
 class ContainerController extends Controller
 {
@@ -52,6 +53,12 @@ class ContainerController extends Controller
 
     public function destroy(Container $container): Response
     {
+        if ($container->movements()->exists()) {
+            throw ValidationException::withMessages([
+                'container' => 'Contêiner com histórico de movimentações não pode ser excluído.',
+            ]);
+        }
+
         $container->delete();
 
         return response()->noContent();

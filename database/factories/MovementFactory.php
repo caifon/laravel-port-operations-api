@@ -5,11 +5,12 @@ namespace Database\Factories;
 use App\Enums\MovementStatus;
 use App\Enums\MovementType;
 use App\Models\Container;
+use App\Models\Movement;
 use App\Models\Warehouse;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
 /**
- * @extends Factory<\App\Models\Movement>
+ * @extends Factory<Movement>
  */
 class MovementFactory extends Factory
 {

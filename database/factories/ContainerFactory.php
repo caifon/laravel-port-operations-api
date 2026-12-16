@@ -4,11 +4,12 @@ namespace Database\Factories;
 
 use App\Enums\ContainerStatus;
 use App\Models\Client;
+use App\Models\Container;
 use App\Models\Warehouse;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
 /**
- * @extends Factory<\App\Models\Container>
+ * @extends Factory<Container>
  */
 class ContainerFactory extends Factory
 {
