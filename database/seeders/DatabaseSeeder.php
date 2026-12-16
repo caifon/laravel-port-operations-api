@@ -20,10 +20,10 @@ class DatabaseSeeder extends Seeder
     public function run(): void
     {
         $warehouses = collect([
-            ['name' => 'Terminal Alfa', 'code' => 'TERM-ALFA', 'city' => 'Salvador', 'capacity_contêineres' => 6000],
-            ['name' => 'Terminal Bravo', 'code' => 'TERM-BRAVO', 'city' => 'Ilhéus', 'capacity_contêineres' => 2500],
-            ['name' => 'Centro Logístico Charlie', 'code' => 'CL-CHARLIE', 'city' => 'Camaçari', 'capacity_contêineres' => 4000],
-            ['name' => 'Pátio Delta', 'code' => 'PATIO-DELTA', 'city' => 'Aratu', 'capacity_contêineres' => 1500],
+            ['name' => 'Terminal Alfa', 'code' => 'TERM-ALFA', 'city' => 'Salvador', 'capacity_containers' => 6000],
+            ['name' => 'Terminal Bravo', 'code' => 'TERM-BRAVO', 'city' => 'Ilhéus', 'capacity_containers' => 2500],
+            ['name' => 'Centro Logístico Charlie', 'code' => 'CL-CHARLIE', 'city' => 'Camaçari', 'capacity_containers' => 4000],
+            ['name' => 'Pátio Delta', 'code' => 'PATIO-DELTA', 'city' => 'Aratu', 'capacity_containers' => 1500],
         ])->map(fn (array $data) => Warehouse::create($data));
 
         $clients = collect([
@@ -35,9 +35,9 @@ class DatabaseSeeder extends Seeder
             'Alimentos Boa Praça Ltda',
         ])->map(fn (string $name) => Client::factory()->create(['name' => $name]));
 
-        $contêineres = collect();
+        $containers = collect();
         foreach ($clients as $client) {
-            $contêineres = $contêineres->merge(
+            $containers = $containers->merge(
                 Container::factory()
                     ->count(random_int(5, 9))
                     ->for($client)
@@ -46,7 +46,7 @@ class DatabaseSeeder extends Seeder
             );
         }
 
-        foreach ($contêineres as $container) {
+        foreach ($containers as $container) {
             // Histórico fechado: 0 a 4 movimentações antigas por container.
             Movement::factory()
                 ->count(random_int(0, 4))

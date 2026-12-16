@@ -6,16 +6,16 @@ use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\DB;
 
 /**
- * Relatorios agregados com query builder.
+ * Relatórios agregados com query builder.
  *
- * As queries usam apenas SQL padrao (JOIN, GROUP BY, HAVING, CASE WHEN,
- * LEFT JOIN), entao rodam igual em SQLite, MySQL e PostgreSQL.
+ * As queries usam apenas SQL padrão (JOIN, GROUP BY, HAVING, CASE WHEN,
+ * LEFT JOIN), então rodam igual em SQLite, MySQL e PostgreSQL.
  */
 class ReportService
 {
     /**
      * Movimentacoes por cliente, com filtro opcional de periodo e
-     * minimo de movimentacoes (HAVING, porque filtra depois de agregar).
+     * mínimo de movimentações (HAVING, porque filtra depois de agregar).
      */
     public function movementsByClient(int $minMovements = 1, ?string $from = null, ?string $to = null): Collection
     {
@@ -41,7 +41,7 @@ class ReportService
     }
 
     /**
-     * Resumo operacional por armazem/terminal: volume total, abertas,
+     * Resumo operacional por armazém/terminal: volume total, abertas,
      * fechadas e containers atualmente no patio.
      */
     public function movementsByWarehouse(): Collection
@@ -64,9 +64,9 @@ class ReportService
     }
 
     /**
-     * Containers parados: sem nenhuma movimentacao iniciada nos ultimos
-     * N dias. LEFT JOIN com a condicao de data no ON + IS NULL e o
-     * padrao anti-join; container que nunca se moveu tambem aparece.
+     * Containers parados: sem nenhuma movimentação iniciada nos últimos
+     * N dias. LEFT JOIN com a condição de data no ON + IS NULL e o
+     * padrão anti-join; container que nunca se moveu também aparece.
      */
     public function idleContainers(int $days = 30): Collection
     {

@@ -12,7 +12,7 @@ return new class extends Migration
             $table->id();
             $table->foreignId('client_id')->constrained()->restrictOnDelete();
             $table->foreignId('warehouse_id')->nullable()->constrained()->nullOnDelete();
-            // Codigo no padrao ISO 6346, ex.: MSCU1234567. Unique no banco, nao so na validacao.
+            // Código no padrão ISO 6346, ex.: MSCU1234567. Unique no banco, não só na validação.
             $table->string('code', 11)->unique();
             $table->string('type', 20);
             $table->string('status', 20)->default('disponivel');

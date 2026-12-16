@@ -95,7 +95,7 @@ class MovementApiTest extends TestCase
 
     public function test_rejects_closing_an_already_closed_movement(): void
     {
-        $movement = Movement::factory()->create(); // factory padrao: fechada
+        $movement = Movement::factory()->create(); // factory padrão: fechada
 
         $this->patchJson('/api/movements/'.$movement->id.'/close')
             ->assertUnprocessable()

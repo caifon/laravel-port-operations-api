@@ -21,7 +21,7 @@ return new class extends Migration
             $table->text('notes')->nullable();
             $table->timestamps();
 
-            // A regra "uma movimentacao aberta por container" consulta por container + status.
+            // A regra "uma movimentação aberta por container" consulta por container + status.
             $table->index(['container_id', 'status']);
             $table->index(['status', 'started_at']);
             $table->index(['warehouse_id', 'started_at']);

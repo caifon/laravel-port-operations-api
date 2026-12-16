@@ -97,7 +97,7 @@ class ReportApiTest extends TestCase
         $this->assertSame(2, (int) $busy['closed_movements']);
         $this->assertSame(4, (int) $busy['containers_on_site']);
 
-        // LEFT JOIN: armazem sem movimentacao aparece zerado, nao some.
+        // LEFT JOIN: armazém sem movimentação aparece zerado, não some.
         $this->assertNotNull($empty);
         $this->assertSame(0, (int) $empty['total_movements']);
     }

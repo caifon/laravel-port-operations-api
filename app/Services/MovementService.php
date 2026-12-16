@@ -12,11 +12,11 @@ use Illuminate\Validation\ValidationException;
 class MovementService
 {
     /**
-     * Registra uma movimentacao dentro de transacao.
+     * Registra uma movimentação dentro de transação.
      *
-     * Regra central: um container nao pode ter duas movimentacoes abertas
+     * Regra central: um container não pode ter duas movimentações abertas
      * ao mesmo tempo. O lockForUpdate trava a linha do container ate o fim
-     * da transacao, entao duas requisicoes simultaneas nao furam a regra.
+     * da transação, então duas requisições simultâneas não furam a regra.
      *
      * @param  array{container_id:int, warehouse_id:int, origin_warehouse_id?:int|null, type:string, started_at?:string|null, notes?:string|null}  $data
      */

@@ -11,8 +11,8 @@ use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
 
 /**
- * Testa a camada de servico direto, sem HTTP, incluindo o rollback
- * da transacao quando a escrita da movimentacao falha no banco.
+ * Testa a camada de serviço direto, sem HTTP, incluindo o rollback
+ * da transação quando a escrita da movimentação falha no banco.
  */
 class MovementServiceTest extends TestCase
 {
@@ -31,8 +31,8 @@ class MovementServiceTest extends TestCase
 
         try {
             // origin_warehouse_id inexistente: o update do container acontece
-            // antes do insert da movimentacao, que viola a foreign key.
-            // Sem transacao, o container ficaria alterado mesmo com erro.
+            // antes do insert da movimentação, que viola a foreign key.
+            // Sem transação, o container ficaria alterado mesmo com erro.
             $service->register([
                 'container_id' => $container->id,
                 'warehouse_id' => $destination->id,
@@ -40,7 +40,7 @@ class MovementServiceTest extends TestCase
                 'type' => 'transferencia',
             ]);
 
-            $this->fail('Era esperado QueryException por violacao de foreign key.');
+            $this->fail('Era esperado QueryException por violação de foreign key.');
         } catch (QueryException) {
             $container->refresh();
 
